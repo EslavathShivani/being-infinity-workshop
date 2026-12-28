@@ -1,0 +1,19 @@
+version: 1
+
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - mkdir -p .amplify-hosting/compute/default
+        - cp server.js .amplify-hosting/compute/default/
+        - cp -r frontend .amplify-hosting/compute/default/frontend
+        - cp -r node_modules .amplify-hosting/compute/default/node_modules
+        - cp deploy-manifest.json .amplify-hosting/deploy-manifest.json
+
+  artifacts:
+    baseDirectory: .amplify-hosting
+    files:
+      - '**/*'
